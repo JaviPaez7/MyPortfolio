@@ -106,14 +106,14 @@ def generate(output: Path):
     c.roundRect(369, 36, width - 36 - 369, y + 16 - 36, 8, fill=1, stroke=0)
 
     main_y = section('PERFIL', left, y, main_w)
-    main_y = para('Desarrollador Full Stack con experiencia práctica en productos web e inteligencia artificial. Actualmente desarrollo Iabot e Iabot Studio en iabot (Iluzona Innova SL) y he puesto en producción un ERP/CRM a medida. Combino frontend, backend, APIs, bases de datos y despliegue para convertir necesidades de producto en soluciones útiles y mantenibles.', left, main_y, main_w)
+    main_y = para('Desarrollador Full Stack con experiencia práctica en productos web e inteligencia artificial. Actualmente desarrollo iabot e iabot Studio en Iluzona Innova SL y he puesto en producción un ERP/CRM a medida. Combino frontend, backend, APIs, bases de datos y despliegue para convertir necesidades de producto en soluciones útiles y mantenibles.', left, main_y, main_w)
     main_y = section('EXPERIENCIA', left, main_y - 8, main_w)
     main_y = para('ABRIL 2026 - ACTUALIDAD', left, main_y, main_w, 8, colors.HexColor('#00619A'), gap=3)
     main_y = para('Desarrollador Full Stack', left, main_y, main_w, 10, NAVY, True, 2)
     main_y = para('Iluzona Innova SL · iabot', left, main_y, main_w, 8.8, MUTED)
     for bullet in [
-        'Participación en el desarrollo de Hub IAbot, plataforma central del ecosistema, e Iabot, un Director General IA que coordina empleados especializados.',
-        'Desarrollo de Iabot Studio, plataforma de vibe coding para crear aplicaciones web completas mediante lenguaje natural.',
+        'Participación en el desarrollo de Hub iabot, plataforma central del ecosistema, e iabot, un Director General IA que coordina empleados especializados.',
+        'Desarrollo de iabot Studio, plataforma de vibe coding para crear aplicaciones web completas mediante lenguaje natural.',
         'Desarrollo y despliegue de Iluzona Control, ERP/CRM con integración de Holded para presupuestos, catálogo y auditoría.',
         'Implementación Full Stack con React, Next.js, Node.js y bases de datos; flujos con LLM, automatización y despliegues en producción.',
     ]:

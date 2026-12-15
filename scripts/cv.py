@@ -112,7 +112,7 @@ def generate(output: Path):
     main_y = para('Desarrollador Full Stack', left, main_y, main_w, 10, NAVY, True, 2)
     main_y = para('Iluzona Innova SL · iabot', left, main_y, main_w, 8.8, MUTED)
     for bullet in [
-        'Participación en el desarrollo de Hub iabot, plataforma central del ecosistema, e iabot, un Director General IA que coordina empleados especializados.',
+        'Desarrollo de iabot, plataforma de empleados IA en la que un Director General IA coordina a empleados especializados, sus tareas y herramientas.',
         'Desarrollo de iabot Studio, plataforma de vibe coding para crear aplicaciones web completas mediante lenguaje natural.',
         'Desarrollo y despliegue de Iluzona Control, ERP/CRM con integración de Holded para presupuestos, catálogo y auditoría.',
         'Implementación Full Stack con React, Next.js, Node.js y bases de datos; flujos con LLM, automatización y despliegues en producción.',
@@ -139,7 +139,7 @@ def generate(output: Path):
     side_y = section('FORMACIÓN', right, y, side_w, True)
     for date, title, school in [
         ('DIC. 2025 - OCT. 2026', 'Máster DWA · Desarrollo Web Avanzado Full Stack', 'Nett Digital School · Finalizado · TFM: Tanke'),
-        ('FEBRERO - JUNIO 2024', 'Bootcamp Full Stack Web Development · 300 h', 'Reboot Academy · Con honores'),
+        ('FEBRERO - JUNIO 2024', 'Bootcamp Full Stack Web Development', 'Reboot Academy · Con honores'),
         ('2015 - 2017', 'Técnico Superior en Actividad Física y Animación Deportiva', 'I.E.S. Nueva Isleta Tony Gallardo'),
     ]:
         side_y = para(date, right, side_y, side_w, 8, YELLOW, gap=4)
@@ -147,11 +147,11 @@ def generate(output: Path):
         side_y = para(school, right, side_y, side_w, 9, LIGHT, gap=20)
     side_y = section('TECNOLOGÍAS', right, side_y - 6, side_w, True)
     for label, value in [
+        ('IA', 'Integración de LLMs · agentes · automatización'),
         ('Frontend', 'TypeScript · JavaScript · React · Next.js · Astro · Tailwind CSS'),
         ('Backend', 'Node.js · Express · APIs REST'),
         ('Datos', 'PostgreSQL · Prisma · PocketBase'),
         ('Infraestructura', 'Docker · Git · VPS · CI/CD'),
-        ('IA', 'Integración de LLMs · agentes · automatización'),
     ]:
         side_y = para(label, right, side_y, side_w, 8.5, YELLOW, gap=3)
         side_y = para(value, right, side_y, side_w, 9, LIGHT, gap=16)

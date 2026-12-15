@@ -1,27 +1,23 @@
 <header
-  class="flex justify-center items-center py-5 sticky top-0 w-full z-10 px-4"
+  class="flex justify-center items-center py-5 sticky top-0 w-full z-10 px-2 sm:px-4"
 >
   <nav
-    class="flex px-3 text-sm font-medium rounded-full text-gray-200 justify-center items-center backdrop-blur-md bg-white/5 border border-white/10 shadow-lg transition-all duration-300 gap-x-2"
+    class="flex px-1 sm:px-3 text-xs sm:text-sm font-medium rounded-full text-gray-200 justify-center items-center backdrop-blur-md bg-white/5 border border-white/10 shadow-lg transition-all duration-300 sm:gap-x-2"
   >
     <a
-      class="hover:text-yellow-400 px-3 py-2 transition-colors"
-      aria-label="experiencia"
+      class="hover:text-yellow-400 px-2 sm:px-3 py-2 transition-colors"
       href="#experiencia">Experiencia</a
     >
     <a
-      class="hover:text-yellow-400 px-3 py-2 transition-colors"
-      aria-label="proyectos"
+      class="hover:text-yellow-400 px-2 sm:px-3 py-2 transition-colors"
       href="#proyectos">Proyectos</a
     >
     <a
-      class="hover:text-yellow-400 px-3 py-2 transition-colors"
-      aria-label="formacion"
+      class="hover:text-yellow-400 px-2 sm:px-3 py-2 transition-colors"
       href="#formacion">Formación</a
     >
     <a
-      class="hover:text-yellow-400 px-3 py-2 transition-colors"
-      aria-label="contacto"
+      class="hover:text-yellow-400 px-2 sm:px-3 py-2 transition-colors"
       href="mailto:javipaeztoledo@gmail.com">Contacto</a
     >
   </nav>
@@ -30,26 +26,20 @@
 <script>
   const navLinks = document.querySelectorAll("header nav a");
 
-  const observerOptions = {
-    root: null,
-    rootMargin: "0px",
-    threshold: 0.7,
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
+  // Marca la sección que cruza la franja central de la pantalla. Con un umbral
+  // de intersección, las secciones más altas que la ventana nunca se activaban.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
         const id = entry.target.getAttribute("id");
         navLinks.forEach((link) => {
-          if (link.getAttribute("href") === `#${id}`) {
-            link.classList.add("text-yellow-400");
-          } else {
-            link.classList.remove("text-yellow-400");
-          }
+          link.classList.toggle("text-yellow-400", link.getAttribute("href") === `#${id}`);
         });
-      }
-    });
-  }, observerOptions);
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+  );
 
   document.querySelectorAll("section[id]").forEach((section) => {
     observer.observe(section);

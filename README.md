@@ -1,52 +1,43 @@
-# Astro Starter Kit: Basics
+# Portfolio de Javier Páez
 
-## Currículum del portfolio
+Portfolio profesional de Javier Páez, desarrollador Full Stack especializado en productos web e inteligencia artificial: experiencia, proyectos en producción, formación y CV descargable.
 
-El PDF se mantiene mediante `scripts/cv.py`. Consulta [generación y revisión del CV](docs/curriculum.md).
+**En producción:** https://portfolio.javistudio.dev
 
-```sh
-npm create astro@latest -- --template basics
-```
+## Stack
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+- [Astro](https://astro.build) con salida estática, sin JavaScript de framework en el cliente.
+- Tailwind CSS y la fuente Onest.
+- Iconos de tecnologías con [Simple Icons](https://simpleicons.org).
+- CV en PDF generado con Python y ReportLab (`scripts/cv.py`).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/
+  CV_Javi_Paez.pdf     CV publicado (se genera con scripts/cv.py)
+  projects/            Capturas de las tarjetas de proyectos
+src/
+  components/          Secciones: experiencia, proyectos, formación, sobre mí…
+  layouts/Layout.astro Metadatos, Open Graph y estilos globales
+  pages/index.astro    Página única
+scripts/               Generador y pruebas del CV
+docs/curriculum.md     Cómo regenerar y revisar el CV
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Desarrollo
 
-## 🧞 Commands
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # genera dist/
+npm run preview   # sirve dist/ en local
+```
 
-All commands are run from the root of the project, from a terminal:
+## CV
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+El texto y la maquetación del CV viven en `scripts/cv.py`. Cada cambio del CV regenera `public/CV_Javi_Paez.pdf` en el mismo commit. Instrucciones y comprobaciones en [docs/curriculum.md](docs/curriculum.md).
 
-## 👀 Want to learn more?
+## Despliegue
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Cada push a `master` lanza el workflow «Deploy to VPS» (`.github/workflows/deploy.yml`): compila con Node 22 y sube `dist/` al servidor por rsync.

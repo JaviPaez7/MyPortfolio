@@ -12,6 +12,41 @@ interface Props {
 const { title, description } = Astro.props;
 const site = "https://portfolio.javistudio.dev";
 const ogImage = `${site}/javi-paez.jpg`;
+
+// Datos estructurados para buscadores: quién es, a qué se dedica y dónde está.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${site}/#person`,
+  name: "Javier Páez",
+  url: `${site}/`,
+  image: ogImage,
+  jobTitle: "Desarrollador Full Stack",
+  worksFor: {
+    "@type": "Organization",
+    name: "Iluzona Innova SL · iabot",
+    url: "https://iabot.io/",
+  },
+  homeLocation: {
+    "@type": "Place",
+    name: "Gran Canaria, España",
+  },
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "Astro",
+    "Docker",
+    "Agentes de IA",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/javipaez/",
+    "https://github.com/JaviPaez7",
+    "https://javistudio.dev/",
+  ],
+};
 ---
 
 <!doctype html>
@@ -26,6 +61,7 @@ const ogImage = `${site}/javi-paez.jpg`;
       content="index, follow, max-image-preview:large, max-snippet:-1"
     />
     <link rel="canonical" href={`${site}/`} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -47,6 +83,8 @@ const ogImage = `${site}/javi-paez.jpg`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
   <body class="relative text-black dark:text-white">
     <div

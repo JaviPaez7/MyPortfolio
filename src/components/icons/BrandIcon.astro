@@ -3,6 +3,7 @@ import {
   siAstro,
   siDocker,
   siGit,
+  siModelcontextprotocol,
   siNextdotjs,
   siNodedotjs,
   siPostgresql,
@@ -10,12 +11,22 @@ import {
   siPocketbase,
   siStripe,
   siTailwindcss,
+  siTypescript,
 } from "simple-icons"
+
+// Icono propio (no es una marca): destello de cuatro puntas con el amarillo de acento.
+const siIa = {
+  title: "Inteligencia artificial",
+  hex: "FACC15",
+  path: "M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z",
+}
 
 const ICONS = {
   astro: siAstro,
   docker: siDocker,
   git: siGit,
+  ia: siIa,
+  mcp: siModelcontextprotocol,
   nextdotjs: siNextdotjs,
   nodedotjs: siNodedotjs,
   postgresql: siPostgresql,
@@ -23,6 +34,7 @@ const ICONS = {
   pocketbase: siPocketbase,
   stripe: siStripe,
   tailwindcss: siTailwindcss,
+  typescript: siTypescript,
 } as const
 
 interface Props {

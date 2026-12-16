@@ -6,6 +6,16 @@ import BrandIcon from "./icons/BrandIcon.astro"
 const pill = "bg-white/5 text-white/90 border border-white/10"
 
 const TAGS = {
+  IA: {
+    name: "Agentes IA",
+    class: pill,
+    icon: "ia",
+  },
+  TS: {
+    name: "TypeScript",
+    class: pill,
+    icon: "typescript",
+  },
   NEXT: {
     name: "Next.js",
     class: pill,
@@ -31,6 +41,16 @@ const TAGS = {
     class: pill,
     icon: "nodedotjs",
   },
+  FASTIFY: {
+    name: "Fastify",
+    class: pill,
+    icon: "fastify",
+  },
+  PRISMA: {
+    name: "Prisma",
+    class: pill,
+    icon: "prisma",
+  },
   POSTGRES: {
     name: "PostgreSQL",
     class: pill,
@@ -41,11 +61,6 @@ const TAGS = {
     class: pill,
     icon: "astro",
   },
-  STRIPE: {
-    name: "Stripe",
-    class: pill,
-    icon: "stripe",
-  },
 }
 const PROJECTS = [
   {
@@ -53,8 +68,8 @@ const PROJECTS = [
     description:
       "Producto profesional desarrollado en iabot. Permite crear y coordinar empleados IA especializados, conversar con cada perfil y ejecutar tareas reales desde un ordenador compartido por el equipo.",
     link: "https://hub.iabot.io/hub-bot/login",
-    image: "/projects/iabot.png",
-    tags: [TAGS.NEXT, TAGS.NODE, TAGS.POSTGRES],
+    image: "/projects/iabot.webp",
+    tags: [TAGS.IA, TAGS.NEXT, TAGS.TS, TAGS.NODE, TAGS.POSTGRES],
     professional: true,
     actionLabel: "Ver producto",
   },
@@ -63,27 +78,10 @@ const PROJECTS = [
     description:
       "Plataforma profesional creada en iabot para generar aplicaciones web completas mediante lenguaje natural. Integra copiloto, vista previa, edición de código, datos, procesos, compilación y gestión de recursos desde un mismo espacio de trabajo.",
     link: "https://iabot.io/",
-    image: "/projects/hub-studio.png",
-    tags: [TAGS.NEXT, TAGS.NODE, TAGS.POSTGRES],
+    image: "/projects/hub-studio.webp",
+    tags: [TAGS.IA, TAGS.NEXT, TAGS.TS, TAGS.NODE, TAGS.POSTGRES],
     professional: true,
-    actionLabel: "Ver iabot",
-  },
-  {
-    title: "DM Command Center — Gestión de campañas de D&D",
-    description:
-      "Panel para Dungeon Masters de D&D 5e: rastreador de combate con iniciativa y estados, bestiario y grimorio, tirador de dados, soundboard y notas. Guarda las campañas por cuenta en PocketBase y se puede probar como invitado, sin registrarse.",
-    link: "https://dm-dashboard.javistudio.dev/",
-    github: "https://github.com/JaviPaez7/dm-dashboard",
-    image: "/projects/dm-command.webp",
-    tags: [TAGS.REACT, TAGS.TAILWIND, TAGS.POCKETBASE],
-  },
-  {
-    title: "Moviefy — Tu explorador de cine y series",
-    description:
-      "Aplicación web con scroll infinito y favoritos persistentes. Usa la API de TMDB para mostrar estrenos, fichas técnicas y dónde ver cada película o serie en España.",
-    link: "https://moviefy.javistudio.dev/",
-    image: "/projects/moviefy.webp",
-    tags: [TAGS.REACT, TAGS.TAILWIND],
+    actionLabel: "Ver producto",
   },
   {
     title: "Tanke — Encuentra la gasolina más barata",
@@ -95,12 +93,30 @@ const PROJECTS = [
     tags: [TAGS.REACT, TAGS.NODE, TAGS.POSTGRES],
   },
   {
-    title: "Dancefloor — Landing y entradas con Stripe",
+    title: "Orbit — Gestión de proyectos para equipos de software",
     description:
-      "Web de evento con presentación del cartel, información de aforo y compra de entradas con Stripe Checkout en modo de prueba. Aplicación Next.js desplegada en producción.",
-    link: "https://dancefloor.javistudio.dev/",
-    image: "/projects/dancefloor.webp",
-    tags: [TAGS.NEXT, TAGS.STRIPE, TAGS.TAILWIND],
+      "Gestor de incidencias y proyectos: kanban, ciclos, analítica, roles por espacio de trabajo y cambios en tiempo real por WebSocket. Monorepo en TypeScript con API en Fastify, Prisma y PostgreSQL, y pruebas E2E con Playwright en CI. En la demo se entra con un clic con cuentas de prueba.",
+    link: "https://orbit.javistudio.dev/",
+    github: "https://github.com/JaviPaez7/orbit",
+    image: "/projects/orbit.webp",
+    tags: [TAGS.TS, TAGS.REACT, TAGS.FASTIFY, TAGS.PRISMA, TAGS.POSTGRES],
+  },
+  {
+    title: "DM Command Center — Gestión de campañas de D&D",
+    description:
+      "Panel para Dungeon Masters de D&D 5e: rastreador de combate con iniciativa y estados, bestiario y grimorio, tirador de dados, soundboard y notas. Guarda las campañas por cuenta en PocketBase y se puede probar como invitado, sin registrarse.",
+    link: "https://dm-dashboard.javistudio.dev/",
+    github: "https://github.com/JaviPaez7/dm-dashboard",
+    image: "/projects/dm-command.webp",
+    tags: [TAGS.REACT, TAGS.TAILWIND, TAGS.POCKETBASE],
+  },
+  {
+    title: "Dumelis — Calendario de turnos compartido",
+    description:
+      "Calendario colaborativo en tiempo real para registrar turnos, invitar al grupo y encontrar días libres en común. Pensado para equipos con horarios rotativos.",
+    link: "https://dumelis.javistudio.dev/",
+    image: "/projects/dumelis.webp",
+    tags: [TAGS.NEXT, TAGS.TAILWIND],
   },
   {
     title: "Connecticat — Red social para gatos",
@@ -112,12 +128,12 @@ const PROJECTS = [
     tags: [TAGS.ASTRO, TAGS.REACT, TAGS.POSTGRES],
   },
   {
-    title: "Dumelis — Calendario de turnos compartido",
+    title: "Moviefy — Tu explorador de cine y series",
     description:
-      "Calendario colaborativo en tiempo real para registrar turnos, invitar al grupo y encontrar días libres en común. Pensado para equipos con horarios rotativos.",
-    link: "https://dumelis.javistudio.dev/",
-    image: "/projects/dumelis.webp",
-    tags: [TAGS.NEXT, TAGS.TAILWIND],
+      "Aplicación web con scroll infinito y favoritos persistentes. Usa la API de TMDB para mostrar estrenos, fichas técnicas y dónde ver cada película o serie en España.",
+    link: "https://moviefy.javistudio.dev/",
+    image: "/projects/moviefy.webp",
+    tags: [TAGS.REACT, TAGS.TAILWIND],
   },
   {
     title: "Pokewordle — Adivina el Pokémon del día",

@@ -1,0 +1,41 @@
+---
+import "../styles/tailwind.css";
+import "@fontsource-variable/onest";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Página no encontrada · Javier Páez</title>
+  </head>
+  <body class="relative min-h-screen text-white">
+    <div
+      class="fixed inset-0 -z-10 h-full w-full bg-[#050505] bg-[radial-gradient(#ffffff15_1px,transparent_1px)] [background-size:20px_20px]"
+    >
+    </div>
+    <main class="mx-auto flex min-h-screen max-w-xl flex-col items-start justify-center gap-6 px-6">
+      <p class="text-sm font-semibold uppercase tracking-widest text-yellow-200">Error 404</p>
+      <h1 class="text-4xl font-bold">Esta página no existe</h1>
+      <p class="text-pretty text-gray-400">
+        Puede que el enlace esté mal escrito o que la página se haya movido. Mi experiencia, mis proyectos y el CV están en la portada.
+      </p>
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 rounded-xl border border-gray-600 bg-gray-800 px-4 py-2 text-base text-white transition hover:border-gray-500 hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/60"
+      >
+        Ir al portfolio
+      </a>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  html {
+    font-family: "Onest Variable", system-ui, sans-serif;
+  }
+</style>

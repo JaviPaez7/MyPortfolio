@@ -9,13 +9,14 @@ Portfolio profesional de Javier Páez, desarrollador Full Stack especializado en
 - [Astro](https://astro.build) con salida estática, sin JavaScript de framework en el cliente.
 - Tailwind CSS y la fuente Onest.
 - Iconos de tecnologías con [Simple Icons](https://simpleicons.org).
-- CV en PDF generado con Python y ReportLab (`scripts/cv.py`).
+- CV en PDF, en español y en inglés, generado con Python y ReportLab (`scripts/cv.py`).
 
 ## Estructura
 
 ```text
 public/
-  CV_Javi_Paez.pdf     CV publicado (se genera con scripts/cv.py)
+  CV_Javi_Paez.pdf     CV publicado en español (se genera con scripts/cv.py)
+  CV_Javi_Paez_EN.pdf  CV publicado en inglés (mismo generador)
   projects/            Capturas de las tarjetas de proyectos
 src/
   components/          Secciones: experiencia, proyectos, formación, sobre mí…
@@ -36,7 +37,7 @@ npm run preview   # sirve dist/ en local
 
 ## CV
 
-El texto y la maquetación del CV viven en `scripts/cv.py`. Cada cambio del CV regenera `public/CV_Javi_Paez.pdf` en el mismo commit. Instrucciones y comprobaciones en [docs/curriculum.md](docs/curriculum.md).
+El texto y la maquetación del CV viven en `scripts/cv.py`. Cada cambio del CV regenera los dos PDF de `public/` en el mismo commit. Instrucciones y comprobaciones en [docs/curriculum.md](docs/curriculum.md).
 
 ## Despliegue
 

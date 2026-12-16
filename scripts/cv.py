@@ -1,7 +1,13 @@
-"""Generate the portfolio CV. Run from any directory: python scripts/cv.py.
+"""Generate the portfolio CV in Spanish and English. Run from any directory:
+
+    python scripts/cv.py              # both languages into public/
+    python scripts/cv.py --lang en    # one language
+    python scripts/cv.py --lang es --output /tmp/cv.pdf
 
 Uses the standard PDF Helvetica family, so Windows fonts are not required.
-Text is maintained here; public/javi-paez.jpg is the existing portrait.
+Both versions share the layout and keep their texts side by side in TEXTS, so a
+change in one language is easy to carry over to the other.
+public/javi-paez.jpg is the existing portrait.
 """
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -21,19 +27,147 @@ YELLOW = colors.HexColor('#F4BC30')
 INK = colors.HexColor('#172C40')
 MUTED = colors.HexColor('#526A80')
 LIGHT = colors.HexColor('#D7E5EE')
+DATE = colors.HexColor('#00619A')
 WHITE = colors.white
 
+EMAIL = 'javipaeztoledo@gmail.com'
+LINKS = [
+    ('portfolio.javistudio.dev', 'https://portfolio.javistudio.dev/'),
+    ('github.com/JaviPaez7', 'https://github.com/JaviPaez7'),
+    ('linkedin.com/in/javipaez', 'https://linkedin.com/in/javipaez'),
+]
+OUTPUTS = {'es': 'CV_Javi_Paez.pdf', 'en': 'CV_Javi_Paez_EN.pdf'}
+BOTTOM = 38  # Lowest y (pt) any text may reach; below it the CV would need a second page.
 
-def generate(output: Path):
+TEXTS = {
+    'es': {
+        'title': 'CV José Javier Páez Toledo - Desarrollador Full Stack',
+        'subject': 'Currículum profesional 2026',
+        'headline': 'Desarrollador Full Stack · Web e Inteligencia Artificial',
+        'contact': 'Las Palmas, Canarias · 620 871 380 · ',
+        'profile_h': 'PERFIL',
+        'profile': 'Desarrollador Full Stack especializado en productos web con IA. Desarrollo iabot e iabot Studio en Iluzona Innova SL y he puesto en producción un ERP/CRM a medida, de la interfaz al despliegue.',
+        'experience_h': 'EXPERIENCIA',
+        'jobs': [
+            {
+                'date': 'ABRIL 2026 - ACTUALIDAD',
+                'role': 'Desarrollador Full Stack',
+                'org': 'Iluzona Innova SL · iabot',
+                'bullets': [
+                    'Desarrollo de iabot, plataforma de empleados IA: un Director General IA coordina empleados especializados que planifican y ejecutan encargos con herramientas, permisos y aprobación humana.',
+                    'Ordenadores para los agentes (Daytona y escritorios Windows remotos), servidores MCP por empresa, trabajos en GPU y facturación por consumo con Stripe.',
+                    'Node.js/Express y Next.js/React/TypeScript sobre PostgreSQL (Supabase), con publicaciones diarias y más de 1.500 ficheros de tests.',
+                    'Desarrollo de iabot Studio (vibe coding: aplicaciones web completas desde lenguaje natural) y puesta en producción de Iluzona Control, ERP/CRM integrado con Holded.',
+                ],
+            },
+            {
+                'date': 'ENERO 2023 - ACTUALIDAD',
+                'role': 'Desarrollador web freelance',
+                'org': 'Proyectos independientes',
+                'summary': 'Aplicaciones con React, Astro, PostgreSQL y APIs; diseño, desarrollo, puesta en producción y mantenimiento.',
+            },
+            {
+                'date': '2020 - 2024',
+                'role': 'Manipulador de vidrio plano',
+                'org': 'Cristalgana Lanzarote SL',
+                'summary': 'Precisión técnica, cumplimiento de plazos y resolución de incidencias en un entorno industrial.',
+            },
+        ],
+        'projects_h': 'PROYECTOS DESTACADOS',
+        'projects': [
+            ('https://tanke.javistudio.dev/', 'Tanke · Buscador de gasolineras',
+             'React, Express, Prisma y PostgreSQL para comparar precios de carburante, guardar favoritos y crear alertas. Docker en VPS.'),
+            ('https://dumelis.javistudio.dev/', 'Dumelis · Calendarios compartidos en tiempo real',
+             'PWA para coordinar turnos y días libres en común: cuentas, invitaciones y tiempo real con Next.js, WebSocket y SQLite.'),
+        ],
+        'education_h': 'FORMACIÓN',
+        'education': [
+            ('DIC. 2025 - OCT. 2026', 'Máster DWA · Desarrollo Web Avanzado Full Stack', 'Nett Digital School · Finalizado · TFM: Tanke'),
+            ('FEBRERO - JUNIO 2024', 'Bootcamp Full Stack Web Development', 'Reboot Academy · Con honores'),
+            ('2015 - 2017', 'Técnico Superior en Actividad Física y Animación Deportiva', 'I.E.S. Nueva Isleta Tony Gallardo'),
+        ],
+        'skills_h': 'TECNOLOGÍAS',
+        'skills': [
+            ('IA', 'Integración de LLMs · agentes · MCP · automatización'),
+            ('Frontend', 'TypeScript · JavaScript · React · Next.js · Astro · Tailwind CSS'),
+            ('Backend', 'Node.js · Express · APIs REST'),
+            ('Datos', 'PostgreSQL · Supabase · Prisma · PocketBase'),
+            ('Infraestructura', 'Docker · Git · VPS · CI/CD'),
+        ],
+        'languages_h': 'IDIOMAS',
+        'languages': ('Castellano · Nativo', 'Inglés · B2 acreditado'),
+    },
+    'en': {
+        'title': 'CV José Javier Páez Toledo - Full Stack Developer',
+        'subject': 'Professional resume 2026',
+        'headline': 'Full Stack Developer · Web and Artificial Intelligence',
+        'contact': 'Las Palmas, Canary Islands, Spain · +34 620 871 380 · ',
+        'profile_h': 'PROFILE',
+        'profile': 'Full Stack Developer focused on web products with AI. I build iabot and iabot Studio at Iluzona Innova SL and have taken a custom ERP/CRM to production, from the interface to deployment.',
+        'experience_h': 'EXPERIENCE',
+        'jobs': [
+            {
+                'date': 'APRIL 2026 - PRESENT',
+                'role': 'Full Stack Developer',
+                'org': 'Iluzona Innova SL · iabot',
+                'bullets': [
+                    'Building iabot, an AI employees platform: an AI General Manager coordinates specialised AI employees that plan and carry out tasks with tools, permissions and human approval.',
+                    'Computers for the agents (Daytona and remote Windows desktops), per-company MCP servers, GPU jobs and Stripe usage-based billing.',
+                    'Node.js/Express and Next.js/React/TypeScript on PostgreSQL (Supabase), with several releases a day and 1,500+ test files.',
+                    'Building iabot Studio (vibe coding: complete web apps from natural language); shipped Iluzona Control, a custom ERP/CRM integrated with Holded.',
+                ],
+            },
+            {
+                'date': 'JANUARY 2023 - PRESENT',
+                'role': 'Freelance Web Developer',
+                'org': 'Independent projects',
+                'summary': 'Applications with React, Astro, PostgreSQL and APIs: design, development, deployment and maintenance.',
+            },
+            {
+                'date': '2020 - 2024',
+                'role': 'Flat Glass Handler',
+                'org': 'Cristalgana Lanzarote SL',
+                'summary': 'Technical precision, meeting deadlines and troubleshooting in an industrial setting.',
+            },
+        ],
+        'projects_h': 'FEATURED PROJECTS',
+        'projects': [
+            ('https://tanke.javistudio.dev/', 'Tanke · Fuel station finder',
+             'React, Express, Prisma and PostgreSQL app to compare fuel prices, save favourites and set price alerts. Docker on a VPS.'),
+            ('https://dumelis.javistudio.dev/', 'Dumelis · Real-time shared calendars',
+             'PWA to coordinate shifts and shared days off: accounts, invitations and real-time sync with Next.js, WebSocket and SQLite.'),
+        ],
+        'education_h': 'EDUCATION',
+        'education': [
+            ('DEC 2025 - OCT 2026', "Master's in Advanced Full Stack Web Development (DWA)", 'Nett Digital School · Completed · Thesis: Tanke'),
+            ('FEBRUARY - JUNE 2024', 'Full Stack Web Development Bootcamp', 'Reboot Academy · With honours'),
+            ('2015 - 2017', 'Higher Technician Diploma in Physical Activity and Sports Coaching', 'I.E.S. Nueva Isleta Tony Gallardo'),
+        ],
+        'skills_h': 'SKILLS',
+        'skills': [
+            ('AI', 'LLM integration · agents · MCP · automation'),
+            ('Frontend', 'TypeScript · JavaScript · React · Next.js · Astro · Tailwind CSS'),
+            ('Backend', 'Node.js · Express · REST APIs'),
+            ('Data', 'PostgreSQL · Supabase · Prisma · PocketBase'),
+            ('Infrastructure', 'Docker · Git · VPS · CI/CD'),
+        ],
+        'languages_h': 'LANGUAGES',
+        'languages': ('Spanish · Native', 'English · B2 (certified)'),
+    },
+}
+
+
+def generate(output: Path, lang: str = 'es'):
+    t = TEXTS[lang]
     pdfmetrics.registerFont(pdfmetrics.Font('CV', 'Helvetica', 'WinAnsiEncoding'))
     pdfmetrics.registerFont(pdfmetrics.Font('CV-Bold', 'Helvetica-Bold', 'WinAnsiEncoding'))
     pdfmetrics.registerFontFamily('CV', normal='CV', bold='CV-Bold',
                                   italic='CV', boldItalic='CV-Bold')
     output.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(output), pagesize=A4, invariant=1)
-    c.setTitle('CV José Javier Páez Toledo - Desarrollador Full Stack')
+    c.setTitle(t['title'])
     c.setAuthor('José Javier Páez Toledo')
-    c.setSubject('Currículum profesional 2026')
+    c.setSubject(t['subject'])
     c.setCreator('MyPortfolio/scripts/cv.py')
     width, height = A4
     c.setFillColor(NAVY)
@@ -51,8 +185,8 @@ def generate(output: Path):
                                fontSize=size, leading=size * 1.36, textColor=color)
         p = Paragraph(escape(value), style)
         _, h = p.wrap(w, height)
-        if y - h < 38:
-            raise ValueError('CV content exceeds one page; adjust layout before publishing.')
+        if y - h < BOTTOM:
+            raise ValueError(f'CV ({lang}) exceeds one page; adjust layout before publishing.')
         p.drawOn(c, x, y - h)
         return y - h - gap
 
@@ -64,23 +198,17 @@ def generate(output: Path):
         return y - 29
 
     text('José Javier Páez Toledo', 36, height - 48, 27, WHITE, True)
-    text('Desarrollador Full Stack · Web e Inteligencia Artificial',
-         36, height - 70, 10.7, LIGHT)
-    text('Las Palmas, Canarias · 620 871 380 · javipaeztoledo@gmail.com',
-         36, height - 94, 8, LIGHT)
+    text(t['headline'], 36, height - 70, 10.7, LIGHT)
+    text(t['contact'] + EMAIL, 36, height - 94, 8, LIGHT)
     x = 36
-    for label, url in [
-        ('portfolio.javistudio.dev', 'https://portfolio.javistudio.dev/'),
-        ('github.com/JaviPaez7', 'https://github.com/JaviPaez7'),
-        ('linkedin.com/in/javipaez', 'https://linkedin.com/in/javipaez'),
-    ]:
+    for label, url in LINKS:
         text(label, x, height - 109, 8, YELLOW)
         link_w = pdfmetrics.stringWidth(label, 'CV', 8)
         c.linkURL(url, (x, height - 111, x + link_w, height - 101), relative=0)
         x += link_w + 12
-    email_x = 36 + pdfmetrics.stringWidth('Las Palmas, Canarias · 620 871 380 · ', 'CV', 8)
-    c.linkURL('mailto:javipaeztoledo@gmail.com', (email_x, height - 96,
-              email_x + pdfmetrics.stringWidth('javipaeztoledo@gmail.com', 'CV', 8), height - 86))
+    email_x = 36 + pdfmetrics.stringWidth(t['contact'], 'CV', 8)
+    c.linkURL('mailto:' + EMAIL, (email_x, height - 96,
+              email_x + pdfmetrics.stringWidth(EMAIL, 'CV', 8), height - 86))
 
     # Clip the existing portrait into a circle without altering the source photo.
     px, py, radius = width - 73, height - 64, 35
@@ -105,66 +233,56 @@ def generate(output: Path):
     c.setFillColor(NAVY)
     c.roundRect(369, 36, width - 36 - 369, y + 16 - 36, 8, fill=1, stroke=0)
 
-    main_y = section('PERFIL', left, y, main_w)
-    main_y = para('Desarrollador Full Stack con experiencia práctica en productos web e inteligencia artificial. Actualmente desarrollo iabot e iabot Studio en Iluzona Innova SL y he puesto en producción un ERP/CRM a medida. Combino frontend, backend, APIs, bases de datos y despliegue para convertir necesidades de producto en soluciones útiles y mantenibles.', left, main_y, main_w)
-    main_y = section('EXPERIENCIA', left, main_y - 8, main_w)
-    main_y = para('ABRIL 2026 - ACTUALIDAD', left, main_y, main_w, 8, colors.HexColor('#00619A'), gap=3)
-    main_y = para('Desarrollador Full Stack', left, main_y, main_w, 10, NAVY, True, 2)
-    main_y = para('Iluzona Innova SL · iabot', left, main_y, main_w, 8.8, MUTED)
-    for bullet in [
-        'Desarrollo de iabot, plataforma de empleados IA en la que un Director General IA coordina a empleados especializados, sus tareas y herramientas.',
-        'Desarrollo de iabot Studio, plataforma de vibe coding para crear aplicaciones web completas mediante lenguaje natural.',
-        'Desarrollo y despliegue de Iluzona Control, ERP/CRM con integración de Holded para presupuestos, catálogo y auditoría.',
-        'Implementación Full Stack con React, Next.js, Node.js y bases de datos; flujos con LLM, automatización y despliegues en producción.',
-    ]:
-        text('•', left + 2, main_y - 9, 9, YELLOW)
-        main_y = para(bullet, left + 11, main_y, main_w - 11, gap=4)
-    main_y -= 5
-    main_y = para('ENERO 2023 - ACTUALIDAD', left, main_y, main_w, 8, colors.HexColor('#00619A'), gap=3)
-    main_y = para('Desarrollador web freelance', left, main_y, main_w, 10, NAVY, True, 2)
-    main_y = para('Proyectos independientes', left, main_y, main_w, 8.8, MUTED, gap=4)
-    main_y = para('Aplicaciones con React, Astro, PostgreSQL y APIs; diseño, desarrollo, puesta en producción y mantenimiento.', left, main_y, main_w, color=MUTED, gap=10)
-    main_y = para('2020 - 2024', left, main_y, main_w, 8, colors.HexColor('#00619A'), gap=3)
-    main_y = para('Manipulador de vidrio plano', left, main_y, main_w, 10, NAVY, True, 2)
-    main_y = para('Cristalgana Lanzarote SL', left, main_y, main_w, 8.8, MUTED, gap=4)
-    main_y = para('Resolución de incidencias, precisión técnica, cumplimiento de plazos y trabajo coordinado en un entorno industrial.', left, main_y, main_w, color=MUTED)
-    main_y = section('PROYECTOS DESTACADOS', left, main_y - 8, main_w)
-    c.linkURL('https://tanke.javistudio.dev/', (left, main_y - 14, left + main_w, main_y))
-    main_y = para('Tanke · Buscador de gasolineras', left, main_y, main_w, 10, NAVY, True, 3)
-    main_y = para('Aplicación Full Stack con React, Express, Prisma y PostgreSQL para comparar precios, guardar favoritos y configurar alertas. Desplegada con Docker en VPS.', left, main_y, main_w, color=MUTED, gap=10)
-    c.linkURL('https://dumelis.javistudio.dev/', (left, main_y - 14, left + main_w, main_y))
-    main_y = para('Dumelis · Calendarios compartidos en tiempo real', left, main_y, main_w, 10, NAVY, True, 3)
-    para('PWA para coordinar turnos y encontrar días libres en común. Cuentas, invitaciones y sincronización en tiempo real con Next.js, WebSocket y SQLite. Desplegada con Docker en VPS.', left, main_y, main_w, color=MUTED)
+    main_y = section(t['profile_h'], left, y, main_w)
+    main_y = para(t['profile'], left, main_y, main_w)
+    main_y = section(t['experience_h'], left, main_y - 8, main_w)
+    for job in t['jobs']:
+        main_y = para(job['date'], left, main_y, main_w, 8, DATE, gap=3)
+        main_y = para(job['role'], left, main_y, main_w, 10, NAVY, True, 2)
+        if 'bullets' in job:
+            main_y = para(job['org'], left, main_y, main_w, 8.8, MUTED)
+            for bullet in job['bullets']:
+                text('•', left + 2, main_y - 9, 9, YELLOW)
+                main_y = para(bullet, left + 11, main_y, main_w - 11, gap=4)
+            main_y -= 5
+        else:
+            main_y = para(job['org'], left, main_y, main_w, 8.8, MUTED, gap=4)
+            main_y = para(job['summary'], left, main_y, main_w, color=MUTED, gap=10)
+    main_y = section(t['projects_h'], left, main_y - 8 + 4, main_w)
+    for url, title, summary in t['projects']:
+        c.linkURL(url, (left, main_y - 14, left + main_w, main_y))
+        main_y = para(title, left, main_y, main_w, 10, NAVY, True, 3)
+        main_y = para(summary, left, main_y, main_w, color=MUTED, gap=10)
 
-    side_y = section('FORMACIÓN', right, y, side_w, True)
-    for date, title, school in [
-        ('DIC. 2025 - OCT. 2026', 'Máster DWA · Desarrollo Web Avanzado Full Stack', 'Nett Digital School · Finalizado · TFM: Tanke'),
-        ('FEBRERO - JUNIO 2024', 'Bootcamp Full Stack Web Development', 'Reboot Academy · Con honores'),
-        ('2015 - 2017', 'Técnico Superior en Actividad Física y Animación Deportiva', 'I.E.S. Nueva Isleta Tony Gallardo'),
-    ]:
+    side_y = section(t['education_h'], right, y, side_w, True)
+    for date, title, school in t['education']:
         side_y = para(date, right, side_y, side_w, 8, YELLOW, gap=4)
         side_y = para(title, right, side_y, side_w, 9, WHITE, True, 4)
         side_y = para(school, right, side_y, side_w, 9, LIGHT, gap=20)
-    side_y = section('TECNOLOGÍAS', right, side_y - 6, side_w, True)
-    for label, value in [
-        ('IA', 'Integración de LLMs · agentes · automatización'),
-        ('Frontend', 'TypeScript · JavaScript · React · Next.js · Astro · Tailwind CSS'),
-        ('Backend', 'Node.js · Express · APIs REST'),
-        ('Datos', 'PostgreSQL · Prisma · PocketBase'),
-        ('Infraestructura', 'Docker · Git · VPS · CI/CD'),
-    ]:
+    side_y = section(t['skills_h'], right, side_y - 6, side_w, True)
+    for label, value in t['skills']:
         side_y = para(label, right, side_y, side_w, 8.5, YELLOW, gap=3)
         side_y = para(value, right, side_y, side_w, 9, LIGHT, gap=16)
-    side_y = section('IDIOMAS', right, side_y - 6, side_w, True)
-    side_y = para('Castellano · Nativo', right, side_y, side_w, 9, WHITE, True)
-    para('Inglés · B2', right, side_y, side_w, 9, LIGHT)
+    side_y = section(t['languages_h'], right, side_y - 6, side_w, True)
+    native, second = t['languages']
+    side_y = para(native, right, side_y, side_w, 9, WHITE, True)
+    side_y = para(second, right, side_y, side_w, 9, LIGHT)
     c.showPage()
     c.save()
+    return round(main_y - BOTTOM), round(side_y - BOTTOM)
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'public' / 'CV_Javi_Paez.pdf')
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--lang', choices=['es', 'en', 'all'], default='all')
+    parser.add_argument('--output', type=Path,
+                        help='Output file; only with a single --lang. Default: public/<name>.pdf')
     args = parser.parse_args()
-    generate(args.output)
-    print(args.output.resolve())
+    langs = ['es', 'en'] if args.lang == 'all' else [args.lang]
+    if args.output and len(langs) > 1:
+        parser.error('--output needs --lang es or --lang en')
+    for lang in langs:
+        output = args.output or ROOT / 'public' / OUTPUTS[lang]
+        free_main, free_side = generate(output, lang)
+        print(f'{output.resolve()}  (margen libre: principal {free_main} pt, lateral {free_side} pt)')

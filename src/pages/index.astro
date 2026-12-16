@@ -15,11 +15,12 @@ import Briefcase from "../components/icons/Briefcase.astro";
 import CodeIcon from "../components/icons/Code.astro";
 import ProfileCheck from "../components/icons/ProfileCheck.astro";
 import GraduationCap from "../components/icons/GraduationCap.astro";
+import DownloadIcon from "../components/icons/Download.astro";
 ---
 
 <Layout
   title="Javier Páez · Desarrollador Full Stack especializado en IA"
-  description="Desarrollador Full Stack en iabot: participo en la plataforma de empleados IA y en iabot Studio. React, Next.js, Node.js y PostgreSQL, con proyectos propios en producción."
+  description="Desarrollador Full Stack en iabot: desarrollo la plataforma de empleados IA e iabot Studio. React, Next.js, Node.js y PostgreSQL, con proyectos propios en producción."
 >
   <main class="px-4">
     <SectionContainer id="hero" class="py-16 md:py-36 pb-32">
@@ -50,7 +51,7 @@ import GraduationCap from "../components/icons/GraduationCap.astro";
         class="mt-6 text-xl text-gray-300 [&>strong]:text-yellow-200 [&>strong]:font-semibold text-pretty"
       >
         <strong>Desarrollador Full Stack</strong> especializado en productos web e inteligencia artificial. Actualmente trabajo en{" "}
-        <span class="text-yellow-200/90">iabot</span>, donde participo en la creación de la plataforma de empleados IA y de iabot Studio. También desarrollo proyectos propios en{" "}
+        <span class="text-yellow-200/90">iabot</span>, donde desarrollo la plataforma de empleados IA e iabot Studio. También desarrollo proyectos propios en{" "}
         <a
           href="https://javistudio.dev/"
           class="text-yellow-200/90 underline-offset-4 hover:underline"
@@ -77,21 +78,12 @@ import GraduationCap from "../components/icons/GraduationCap.astro";
           javipaeztoledo@gmail.com
         </SocialPill>
         <SocialPill href="/CV_Javi_Paez.pdf" download="CV_Javi_Paez.pdf">
-          <svg
-            class="size-4"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path
-              d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path><path
-              d="M7 11l5 5l5 -5"></path><path d="M12 4l0 12"></path></svg
-          >
+          <DownloadIcon class="size-4" />
           Descargar CV
+        </SocialPill>
+        <SocialPill href="/CV_Javi_Paez_EN.pdf" download="CV_Javi_Paez_EN.pdf">
+          <DownloadIcon class="size-4" />
+          <span lang="en">CV in English</span>
         </SocialPill>
       </nav>
     </SectionContainer>

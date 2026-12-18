@@ -56,11 +56,6 @@ const TAGS = {
     class: pill,
     icon: "postgresql",
   },
-  ASTRO: {
-    name: "Astro",
-    class: pill,
-    icon: "astro",
-  },
 }
 const PROJECTS = [
   {
@@ -111,6 +106,14 @@ const PROJECTS = [
     tags: [TAGS.IA, TAGS.NEXT, TAGS.TS, TAGS.POSTGRES],
   },
   {
+    title: "Winter Arc — Rutinas y progreso de gimnasio",
+    description:
+      "App instalable para apuntar cada serie y ver qué toca hoy, con 299 ejercicios y su técnica animada. Funciona sin cobertura y sube el entrenamiento después. Con su conector MCP, Claude lee los entrenos y prepara rutinas. Cada cambio pasa más de 800 pruebas automáticas. Se puede entrenar sin cuenta.",
+    link: "https://gym.javistudio.dev/",
+    image: "/projects/winter-arc.webp",
+    tags: [TAGS.NEXT, TAGS.TS, TAGS.PRISMA, TAGS.POSTGRES],
+  },
+  {
     title: "DM Command Center — Gestión de campañas de D&D",
     description:
       "Panel para Dungeon Masters de D&D 5e: rastreador de combate con iniciativa y estados, bestiario y grimorio, tirador de dados, soundboard y notas. Guarda las campañas por cuenta en PocketBase y se puede probar como invitado, sin registrarse.",
@@ -128,30 +131,12 @@ const PROJECTS = [
     tags: [TAGS.NEXT, TAGS.TAILWIND],
   },
   {
-    title: "Connecticat — Red social para gatos",
-    description:
-      "Producto social con publicaciones, descubrimiento de perfiles, curiosidades y foro. Combina Astro y React con persistencia en PostgreSQL.",
-    link: "https://connecticat.javistudio.dev/",
-    github: "https://github.com/JaviPaez7/connecticat",
-    image: "/projects/connecticat.webp",
-    tags: [TAGS.ASTRO, TAGS.REACT, TAGS.POSTGRES],
-  },
-  {
     title: "Moviefy — Tu explorador de cine y series",
     description:
       "Aplicación web con scroll infinito y favoritos persistentes. Usa la API de TMDB para mostrar estrenos, fichas técnicas y dónde ver cada película o serie en España.",
     link: "https://moviefy.javistudio.dev/",
     image: "/projects/moviefy.webp",
     tags: [TAGS.REACT, TAGS.TAILWIND],
-  },
-  {
-    title: "Pokewordle — Adivina el Pokémon del día",
-    description:
-      "Juego diario con pistas por atributos, modo práctica y siluetas. Ofrece un nuevo reto cada 24 horas y una experiencia adaptada a móvil.",
-    link: "https://pokewordle.javistudio.dev/",
-    github: "https://github.com/JaviPaez7/pokeWordle",
-    image: "/projects/pokewordle.webp",
-    tags: [TAGS.NEXT, TAGS.REACT, TAGS.TAILWIND],
   },
 ]
 ---

@@ -5,7 +5,7 @@ import unittest
 from pypdf import PdfReader
 from cv import TEXTS, generate
 
-COMMON = ['José Javier Páez Toledo', 'Dumelis', 'WebSocket', 'SQLite', 'PostgreSQL', 'Supabase',
+COMMON = ['José Javier Páez Toledo', 'Winter Arc', 'Chromium', 'Vercel Workflows', 'PostgreSQL', 'Supabase',
           'Tanke', 'Iluzona Innova SL', 'Iluzona Control', 'Nett Digital School', 'B2',
           'Reboot Academy', 'iabot Studio', 'Daytona', 'MCP', 'Stripe']
 EXPECTED = {
@@ -21,7 +21,8 @@ STALE_BY_LANG = {'es': ['EXPERIENCE', 'Building', 'LANGUAGES'],
 URLS = {
     'https://portfolio.javistudio.dev/', 'https://github.com/JaviPaez7',
     'https://linkedin.com/in/javipaez', 'mailto:javipaeztoledo@gmail.com',
-    'https://tanke.javistudio.dev/', 'https://dumelis.javistudio.dev/',
+    'https://tanke.javistudio.dev/', 'https://equipo-agentes-delta.vercel.app/',
+    'https://gym.javistudio.dev/',
 }
 
 

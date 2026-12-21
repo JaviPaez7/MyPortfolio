@@ -64,21 +64,23 @@ TEXTS = {
                 'date': 'ENERO 2023 - ACTUALIDAD',
                 'role': 'Desarrollador web freelance',
                 'org': 'Proyectos independientes',
-                'summary': 'Aplicaciones con React, Astro, PostgreSQL y APIs; diseño, desarrollo, puesta en producción y mantenimiento.',
+                'summary': 'Aplicaciones con React, Astro, PostgreSQL y APIs, en producción.',
             },
             {
                 'date': '2020 - 2024',
                 'role': 'Manipulador de vidrio plano',
                 'org': 'Cristalgana Lanzarote SL',
-                'summary': 'Precisión técnica, cumplimiento de plazos y resolución de incidencias en un entorno industrial.',
+                'summary': 'Precisión técnica, plazos e incidencias en un entorno industrial.',
             },
         ],
         'projects_h': 'PROYECTOS DESTACADOS',
         'projects': [
-            ('https://tanke.javistudio.dev/', 'Tanke · Buscador de gasolineras',
-             'React, Express, Prisma y PostgreSQL para comparar precios de carburante, guardar favoritos y crear alertas. Docker en VPS.'),
-            ('https://dumelis.javistudio.dev/', 'Dumelis · Calendarios compartidos en tiempo real',
-             'PWA para coordinar turnos y días libres en común: cuentas, invitaciones y tiempo real con Next.js, WebSocket y SQLite.'),
+            ('https://tanke.javistudio.dev/', 'Tanke · Buscador de gasolineras con IA',
+             'Precios de toda España. Claude convierte una frase en filtros que el servidor valida. React, Express, Prisma, PostgreSQL y Docker.'),
+            ('https://equipo-agentes-delta.vercel.app/', 'Trío · Tres agentes de IA que programan y prueban',
+             'Orquestador, Develop y Testing con Claude planifican, editan y prueban la web en Chromium. Next.js, Vercel Workflows y Postgres.'),
+            ('https://gym.javistudio.dev/', 'Winter Arc · Entrenamiento con servidor MCP',
+             'App de rutinas y progreso. Su servidor MCP con OAuth deja a Claude leer entrenos y crear rutinas y dietas. Next.js, Prisma y PostgreSQL.'),
         ],
         'education_h': 'FORMACIÓN',
         'education': [
@@ -121,7 +123,7 @@ TEXTS = {
                 'date': 'JANUARY 2023 - PRESENT',
                 'role': 'Freelance Web Developer',
                 'org': 'Independent projects',
-                'summary': 'Applications with React, Astro, PostgreSQL and APIs: design, development, deployment and maintenance.',
+                'summary': 'Apps with React, Astro, PostgreSQL and APIs, from idea to production.',
             },
             {
                 'date': '2020 - 2024',
@@ -132,10 +134,12 @@ TEXTS = {
         ],
         'projects_h': 'FEATURED PROJECTS',
         'projects': [
-            ('https://tanke.javistudio.dev/', 'Tanke · Fuel station finder',
-             'React, Express, Prisma and PostgreSQL app to compare fuel prices, save favourites and set price alerts. Docker on a VPS.'),
-            ('https://dumelis.javistudio.dev/', 'Dumelis · Real-time shared calendars',
-             'PWA to coordinate shifts and shared days off: accounts, invitations and real-time sync with Next.js, WebSocket and SQLite.'),
+            ('https://tanke.javistudio.dev/', 'Tanke · AI-powered fuel station finder',
+             'Prices across Spain. Claude turns a sentence into filters that the server validates. React, Express, Prisma, PostgreSQL and Docker.'),
+            ('https://equipo-agentes-delta.vercel.app/', 'Trío · Three AI agents that code and test',
+             'Orchestrator, Develop and Testing on Claude: they plan, edit the site and test it in Chromium until it passes. Next.js, Vercel Workflows and Postgres.'),
+            ('https://gym.javistudio.dev/', 'Winter Arc · Training app with an MCP server',
+             'Workout tracker whose OAuth MCP server lets Claude read workouts and create routines and diet plans. Next.js, Prisma and PostgreSQL.'),
         ],
         'education_h': 'EDUCATION',
         'education': [
@@ -252,7 +256,7 @@ def generate(output: Path, lang: str = 'es'):
     for url, title, summary in t['projects']:
         c.linkURL(url, (left, main_y - 14, left + main_w, main_y))
         main_y = para(title, left, main_y, main_w, 10, NAVY, True, 3)
-        main_y = para(summary, left, main_y, main_w, color=MUTED, gap=10)
+        main_y = para(summary, left, main_y, main_w, color=MUTED, gap=8)
 
     side_y = section(t['education_h'], right, y, side_w, True)
     for date, title, school in t['education']:

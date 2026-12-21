@@ -82,3 +82,12 @@ este documento con los proyectos y el texto actual del portfolio.
   septiembre se refería a los proyectos independientes.
 - Para que cupiera en una página se acortaron el perfil y las descripciones de
   Tanke y Dumelis, sin cambiar la tipografía ni los márgenes.
+
+## Proyectos con IA (21 de diciembre de 2026)
+
+- Los proyectos destacados pasan a ser Tanke (búsqueda con Claude), Trío (tres
+  agentes de IA) y Winter Arc (servidor MCP). Sale Dumelis.
+- Los tres se probaron en funcionamiento antes de publicar: búsqueda real en Tanke,
+  ejecución completa en Trío y un turno de la entrevista de Winter Arc.
+- Para que cupiera en una página se acortaron los resúmenes de freelance y de
+  Cristalgana, y el hueco entre proyectos baja de 10 a 8 pt.

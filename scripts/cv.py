@@ -46,7 +46,7 @@ TEXTS = {
         'headline': 'Desarrollador Full Stack · Web e Inteligencia Artificial',
         'contact': 'Las Palmas, Canarias · 620 871 380 · ',
         'profile_h': 'PERFIL',
-        'profile': 'Desarrollador Full Stack especializado en productos web con IA. Desarrollo iabot e iabot Studio en Iluzona Innova SL y he puesto en producción un ERP/CRM a medida, de la interfaz al despliegue.',
+        'profile': 'Desarrollador Full Stack especializado en productos web con IA. Desarrollo iabot en Iluzona Innova SL y he puesto en producción un ERP/CRM a medida, de la interfaz al despliegue.',
         'experience_h': 'EXPERIENCIA',
         'jobs': [
             {
@@ -54,10 +54,11 @@ TEXTS = {
                 'role': 'Desarrollador Full Stack',
                 'org': 'Iluzona Innova SL · iabot',
                 'bullets': [
-                    'Desarrollo de iabot, plataforma de empleados IA: un Director General IA coordina empleados especializados que planifican y ejecutan encargos con herramientas, permisos y aprobación humana.',
-                    'Ordenadores para los agentes (Daytona y escritorios Windows remotos), servidores MCP por empresa, trabajos en GPU y facturación por consumo con Stripe.',
+                    'Desarrollo de iabot: un Director General IA coordina empleados IA que trabajan con herramientas, permisos y aprobación humana.',
+                    'Cola con prioridades y varios procesos para aguantar picos: en prueba de carga, la espera mediana del chat bajó de 20 s a 2 s.',
+                    'Ordenadores para los agentes (Daytona y Windows remoto), servidores MCP por empresa, GPU y facturación por consumo con Stripe.',
                     'Node.js/Express y Next.js/React/TypeScript sobre PostgreSQL (Supabase), con publicaciones diarias y más de 1.500 ficheros de tests.',
-                    'Desarrollo de iabot Studio (vibe coding: aplicaciones web completas desde lenguaje natural) y puesta en producción de Iluzona Control, ERP/CRM integrado con Holded.',
+                    'Desarrollo y despliegue de Iluzona Control, ERP/CRM integrado con Holded para presupuestos, catálogo y auditoría.',
                 ],
             },
             {
@@ -75,12 +76,12 @@ TEXTS = {
         ],
         'projects_h': 'PROYECTOS DESTACADOS',
         'projects': [
-            ('https://tanke.javistudio.dev/', 'Tanke · Buscador de gasolineras con IA',
-             'Precios de toda España. Claude convierte una frase en filtros que el servidor valida. React, Express, Prisma, PostgreSQL y Docker.'),
+            ('https://tanke.javistudio.dev/', 'Tanke · Comparador de gasolineras',
+             'Precios de toda España y búsqueda con IA. Si cae la fuente oficial, usa la última copia y avisa. React, Express, Prisma y PostgreSQL.'),
             ('https://equipo-agentes-delta.vercel.app/', 'Trío · Tres agentes de IA que programan y prueban',
              'Orquestador, Develop y Testing con Claude planifican, editan y prueban la web en Chromium. Next.js, Vercel Workflows y Postgres.'),
-            ('https://gym.javistudio.dev/', 'Winter Arc · Entrenamiento con servidor MCP',
-             'App de rutinas y progreso. Su servidor MCP con OAuth deja a Claude leer entrenos y crear rutinas y dietas. Next.js, Prisma y PostgreSQL.'),
+            ('https://gym.javistudio.dev/', 'Winter Arc · Entrenamiento con IA y servidor MCP',
+             'Claude entrevista y propone rutina y dieta; el servidor calcula las calorías y revisa las alergias. MCP con OAuth, Next.js, Prisma y PostgreSQL.'),
         ],
         'education_h': 'FORMACIÓN',
         'education': [
@@ -105,7 +106,7 @@ TEXTS = {
         'headline': 'Full Stack Developer · Web and Artificial Intelligence',
         'contact': 'Las Palmas, Canary Islands, Spain · +34 620 871 380 · ',
         'profile_h': 'PROFILE',
-        'profile': 'Full Stack Developer focused on web products with AI. I build iabot and iabot Studio at Iluzona Innova SL and have taken a custom ERP/CRM to production, from the interface to deployment.',
+        'profile': 'Full Stack Developer focused on web products with AI. I build iabot at Iluzona Innova SL and have taken a custom ERP/CRM to production, from the interface to deployment.',
         'experience_h': 'EXPERIENCE',
         'jobs': [
             {
@@ -113,10 +114,11 @@ TEXTS = {
                 'role': 'Full Stack Developer',
                 'org': 'Iluzona Innova SL · iabot',
                 'bullets': [
-                    'Building iabot, an AI employees platform: an AI General Manager coordinates specialised AI employees that plan and carry out tasks with tools, permissions and human approval.',
-                    'Computers for the agents (Daytona and remote Windows desktops), per-company MCP servers, GPU jobs and Stripe usage-based billing.',
+                    'Building iabot, a platform where an AI General Manager coordinates AI employees that work with tools, permissions and human approval.',
+                    'Priority queue and multiple worker processes to handle spikes: in load testing, median chat wait fell from 20 s to 2 s.',
+                    'Computers for the agents (Daytona and remote Windows), per-company MCP servers, GPU jobs and Stripe usage-based billing.',
                     'Node.js/Express and Next.js/React/TypeScript on PostgreSQL (Supabase), with several releases a day and 1,500+ test files.',
-                    'Building iabot Studio (vibe coding: complete web apps from natural language); shipped Iluzona Control, a custom ERP/CRM integrated with Holded.',
+                    'Built and deployed Iluzona Control, an ERP/CRM integrated with Holded for quotes, catalogue and audit trail.',
                 ],
             },
             {
@@ -134,12 +136,12 @@ TEXTS = {
         ],
         'projects_h': 'FEATURED PROJECTS',
         'projects': [
-            ('https://tanke.javistudio.dev/', 'Tanke · AI-powered fuel station finder',
-             'Prices across Spain. Claude turns a sentence into filters that the server validates. React, Express, Prisma, PostgreSQL and Docker.'),
+            ('https://tanke.javistudio.dev/', 'Tanke · Fuel price comparison',
+             'Prices across Spain, with AI search. If the official source fails, it uses the last saved copy and alerts me. React, Express, Prisma and PostgreSQL.'),
             ('https://equipo-agentes-delta.vercel.app/', 'Trío · Three AI agents that code and test',
              'Orchestrator, Develop and Testing on Claude: they plan, edit the site and test it in Chromium until it passes. Next.js, Vercel Workflows and Postgres.'),
-            ('https://gym.javistudio.dev/', 'Winter Arc · Training app with an MCP server',
-             'Workout tracker whose OAuth MCP server lets Claude read workouts and create routines and diet plans. Next.js, Prisma and PostgreSQL.'),
+            ('https://gym.javistudio.dev/', 'Winter Arc · AI training app with an MCP server',
+             'Claude plans training and diet from an interview; the server sets calories and checks allergies. OAuth MCP, Next.js, Prisma and PostgreSQL.'),
         ],
         'education_h': 'EDUCATION',
         'education': [

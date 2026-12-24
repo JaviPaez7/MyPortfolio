@@ -7,14 +7,15 @@ from cv import TEXTS, generate
 
 COMMON = ['José Javier Páez Toledo', 'Winter Arc', 'Chromium', 'Vercel Workflows', 'PostgreSQL', 'Supabase',
           'Tanke', 'Iluzona Innova SL', 'Iluzona Control', 'Nett Digital School', 'B2',
-          'Reboot Academy', 'iabot Studio', 'Daytona', 'MCP', 'Stripe']
+          'Reboot Academy', 'Daytona', 'MCP', 'Stripe']
 EXPECTED = {
     'es': ['IDIOMAS', 'Inglés', 'Director General IA', 'acreditado'],
     'en': ['LANGUAGES', 'English', 'AI General Manager', 'certified'],
 }
 # Errores ya corregidos que no deben volver.
 STALE = ['Prácticas', 'DM Command', 'D&D;', 'Canary Options', 'En curso', '�',
-         'Hub iabot', 'participo', 'Participo', 'equipo de dos']
+         'Hub iabot', 'participo', 'Participo', 'equipo de dos',
+         'iabot Studio', 'vibe coding']
 # Restos de la otra lengua.
 STALE_BY_LANG = {'es': ['EXPERIENCE', 'Building', 'LANGUAGES'],
                  'en': ['EXPERIENCIA', 'Desarrollo de', 'IDIOMAS', 'Inglés']}

@@ -91,3 +91,9 @@ este documento con los proyectos y el texto actual del portfolio.
   ejecución completa en Trío y un turno de la entrevista de Winter Arc.
 - Para que cupiera en una página se acortaron los resúmenes de freelance y de
   Cristalgana, y el hueco entre proyectos baja de 10 a 8 pt.
+
+## Selección de proyectos (24 de diciembre de 2026)
+
+- Se mantienen Tanke, Trío y Winter Arc. Winter Arc pasa a contar la entrevista con Claude
+  que propone rutina y dieta, publicada ese mismo día.
+- La experiencia en iabot se centra en la plataforma de empleados IA y en el ERP/CRM.
